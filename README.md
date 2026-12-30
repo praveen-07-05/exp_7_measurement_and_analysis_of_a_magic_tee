@@ -1,80 +1,72 @@
-# exp_7_measurement_and_analysis_of_a_magic_tee
+# Measurement-and-Analysis-of-a-Magic-Tee
+# exp_6_study_and_characterization_of_h_plane_tee
 
-# Experiment 7 — Measurement and Analysis of a Magic Tee
+# Experiment 6 — Study and Characterization of H-Plane Tee
+
 ---
 
 ## Aim
 
-To measure the isolation between the E and H arms of a magic tee and study the characteristics of the magic tee.
+To study and measure the characteristics of an H-plane tee.
 
 ## Apparatus Used
 
-Klystron power supply, klystron mount, isolator, attenuator, frequency meter, VSWR meter, magic tee and matched terminations.
+Klystron power supply, klystron mount with tube, isolator, variable attenuator, frequency meter, slotted line section, H-plane tee, detector mount / crystal detector, matched terminations, VSWR meter, waveguide stands.
 
 ## Experimental Setup
 
-<img width="863" height="215" alt="image" src="https://github.com/user-attachments/assets/ffa30dc6-d64e-4042-b5bd-a7d08833dc7c" />
-
+<img width="746" height="446" alt="image" src="https://github.com/user-attachments/assets/5cc5ccb7-2004-4a24-8e14-044ebcef6cad" />
 
 ---
 
 ## Theory
 
-A four-port junction combining an E-plane and an H-plane tee is called a **hybrid tee**. When matching elements are introduced to reduce reflections it becomes a **magic tee**.
+In an H-plane tee an auxiliary waveguide arm is fastened perpendicular to the **narrow wall** of the main guide. It is a three-port device in which the axis of the auxiliary (side) arm is parallel to the planes of the magnetic field of the main guide, and the coupling from the main guide to the branch guide is by means of **magnetic fields** — hence the name H-plane tee.
 
-<img width="438" height="357" alt="image" src="https://github.com/user-attachments/assets/96c95d2e-d089-4a01-b7c8-d79df4788936" />
+The perpendicular arm is generally taken as the input and the other two arms are in **shunt** with it, so the junction is also called a **shunt tee**.
 
+Because of the symmetry of the tee, when power enters the auxiliary arm and the two main arms 1 and 2 are terminated in identical loads, the power supplied to each load is **equal and in phase**. Conversely, if two signals of equal amplitude and the same phase are fed into the two main arms, they add together in the side arm. The H-plane tee therefore acts as an **adder**.
 
-The arm forming an H-plane tee with the collinear arms is the **H-arm** (shunt arm); the arm forming an E-plane tee with them is the **E-arm** (series arm). The shunt and series arms are polarised — the voltage vectors in the two arms are perpendicular — so as long as nothing in the junction rotates the polarisation there can be no coupling between them. Posts and irises match the E and H arms to minimise reflections from these two ports.
+### Summary of behaviour
 
-The "magic" lies in how power divides among the arms:
-
-* A signal fed into the shunt (H) arm divides equally and **in phase** into the two side arms, with no coupling to the E-arm.
-* A signal fed into the series (E) arm also divides equally into the two side arms, but the halves are **180° out of phase**, with no coupling to the H-arm.
-* Power fed into one side arm divides equally into the shunt and series arms with no coupling to the other side arm.
-
-That is, **opposite arms of a magic tee are isolated**. The magic tee can also be used as a signal combiner: signals fed into both side arms combine in phase at the H-arm and 180° out of phase at the E-arm.
-
-A magic tee is normally characterised by two quantities:
-
-1. **Isolation between E and H arms** — with power P_E flowing into the E-arm and P_H flowing out of the H-arm (both collinear arms match-terminated):
-
-   ```
-   Isolation (dB) = −10 log₁₀ (P_H / P_E)
-   ```
-
-2. **Power division in the collinear arms** — the power fed into either the E or H arm should divide equally between the side arms when the opposite port is match-terminated. With P_C1 and P_C2 the side-arm powers:
-
-   ```
-   Coupling (dB) = −10 log₁₀ (P_C1 / P_H) = −10 log₁₀ (P_C2 / P_H)
-   ```
+| Feed point | Result |
+|---|---|
+| Auxiliary (H) arm | Equal split into arms 1 and 2, in phase |
+| Arms 1 and 2 (equal, in phase) | Signals add at the H-arm |
+| Function | Adder, shunt tee |
 
 ---
 
 ## Procedure
 
+1. Set up the microwave bench: klystron power supply → klystron mount → isolator → variable attenuator → frequency meter → slotted section → component under test (H-plane tee) → detector mount → VSWR meter.
+2. Keep the control knobs of the klystron power supply at their initial settings (mode switch: AM; beam voltage knob: fully anti-clockwise; repeller voltage knob: fully clockwise; meter switch: beam current) and switch on the supply, the VSWR meter and the cooling fan.
+3. Energise the klystron for maximum output at the desired frequency by adjusting the beam and repeller voltages; measure the operating frequency with the frequency meter and then detune it.
+4. **Reference reading:** without the H-plane tee in the line, set the variable attenuator to obtain a convenient full-scale reference reading on the VSWR meter. Note the attenuator setting **A₁** dB.
+5. **Insert the component:** connect the H-plane tee in the line, feeding the arm under test and terminating the remaining arms in matched loads.
+6. Reduce the attenuation until the VSWR meter reads the same reference value. Note the attenuator setting **A₂** dB. The difference (A₁ − A₂) dB gives the coupling/isolation for that pair of ports.
+7. **Power division:** feed the H-arm, terminate one collinear arm in a matched load and measure the power at the other collinear arm; repeat with the arms interchanged. The measured coupling should be about **3 dB** for each collinear arm.
+8. **Isolation:** feed the H-arm and measure the power coupled to the isolated port, with all other ports match-terminated.
+9. **VSWR of each port:** feed the port under test, terminate the remaining ports in matched loads, and measure the VSWR using the slotted line.
+10. Repeat the measurements for each of the three ports.
 
-1. Set up the equipment as shown in Figure.
-2. Keep the control knobs of the klystron power supply as follows:
+---
 
-   | Control | Setting |
-   |---|---|
-   | Mode switch | AM |
-   | Beam voltage knob | Fully anti-clockwise |
-   | Repeller voltage knob | Fully clockwise |
-   | Meter switch | Cathode voltage position |
-3. Measure the values from the VSWR meter for E-Arm and H-Arm as input port.
+## Observation
 
-## Observation (Measurement of isolation between E and H arms)
+<img width="1599" height="1200" alt="image" src="https://github.com/user-attachments/assets/52491435-451d-4a9e-af6e-200830756053" />
 
-*(Include your own table relevant to the experiment.)*
 
 ## Precautions
 
-* Check the connections before switching on the kit.
-* Make all connections properly.
-* Take the observations carefully.
+* Check all connections before switching on the kit.
+* Keep all knobs at minimum before switching on the power supplies; the HT must be OFF while switching on the mains.
+* Do not exceed a beam current of 30 mA, and keep the repeller voltage within the specified range.
+* Terminate all unused ports in matched loads while taking readings.
+* Do not look directly into an open waveguide.
 
-## Conclusion
+## Result
 
-*(Write your own.)*
+The characteristics of the H-plane tee were studied.
+
+<img width="1280" height="960" alt="image" src="https://github.com/user-attachments/assets/e1f729df-9e65-4d16-9e72-bb04710d853d" />
